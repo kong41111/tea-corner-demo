@@ -9,6 +9,7 @@
 <meta property="og:description" content="เว็บตัวอย่าง ร้านสมมติ">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kong41111.github.io/tea-corner-demo/">
+<meta property="og:image" content="https://kong41111.github.io/tea-corner-demo/data/images/c14192ed705e.jpg?v=my1ocjzx">
 <meta name="theme-color" content="#24382d">
 <link rel="icon" id="favicon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,15 +18,15 @@
 <style>
   :root {
     --navy: #24382d;
-    --navy-2: #35523f;
+    --navy-2: color-mix(in srgb, var(--navy) 86%, #fff);
     --accent: #b9803a;
-    --accent-soft: #f8efe0;
+    --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);
     --open: #1c9a55;
-    --bg: #f6f3ec;
+    --bg: color-mix(in srgb, var(--navy) 4%, #fff);
     --card: #ffffff;
     --ink: #17212b;
     --muted: #66727f;
-    --line: #e5dfd2;
+    --line: color-mix(in srgb, var(--navy) 13%, #fff);
     --radius: 12px;
     --head: "Prompt", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
     --body: "Sarabun", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
@@ -51,9 +52,6 @@
   .search input:focus::placeholder { color: var(--muted); }
   .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; opacity: .7; pointer-events: none; }
   .search input:focus ~ svg { color: var(--muted); }
-  .order-link { flex-shrink: 0; background: var(--accent); color: #fff; text-decoration: none; font: 700 14px/1 var(--head); padding: 10px 14px; border-radius: 999px; white-space: nowrap; }
-  .order-link:hover { background: #ff8c3a; }
-  .c-hint a { color: var(--navy-2); font-weight: 600; }
   .search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: var(--muted); font-size: 18px; }
 
   /* ---------- แท็บหมวดหมู่ ---------- */
@@ -64,8 +62,7 @@
   .tab:hover { color: #fff; }
   .tab[aria-selected="true"] { color: #fff; border-bottom-color: var(--accent); }
   .tab .n { font-size: 11px; opacity: .65; margin-left: 4px; }
-  .tab.new { color: #ffc28f; }
-  .tab.open { color: #8fe3b0; }
+  .tab.new { color: #fff; }
 
   main { max-width: 1280px; margin: 0 auto; padding: 14px 16px 80px; }
 
@@ -77,9 +74,6 @@
   .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
   .chip .n { color: var(--muted); font-size: 12px; margin-left: 3px; }
   .chip[aria-pressed="true"] .n { color: rgba(255,255,255,.7); }
-  .chips.sub .chip { font-size: 13px; padding: 4px 11px; }
-  .chips.sub .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
-  .sub-label { font-size: 13px; color: var(--muted); align-self: center; margin-right: 2px; }
 
   .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
   .toolbar b { color: var(--ink); }
@@ -92,25 +86,22 @@
   .type-title { font: 500 14px/1.3 var(--head); color: var(--navy-2); margin: 14px 0 8px; padding-left: 9px; border-left: 3px solid var(--accent); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
   .card { background: var(--card); border-radius: var(--radius); overflow: hidden; cursor: pointer; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; text-align: left; padding: 0; }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(12,35,64,.12); }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,28,36,.12); }
   .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .thumb { position: relative; aspect-ratio: 1; background: #e9edf2; }
   .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
   .badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; }
   .badge { background: var(--accent); color: #fff; font: 700 11px/1 var(--head); padding: 5px 7px; border-radius: 6px; letter-spacing: .03em; }
-  .badge.open { background: var(--open); }
   .info { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 2px; min-height: 64px; }
-  .code { font: 700 11px/1.2 var(--head); color: var(--navy-2); background: #e7eee6; align-self: flex-start; padding: 2px 6px; border-radius: 4px; margin-bottom: 2px; }
+  .code { font: 700 11px/1.2 var(--head); color: var(--navy-2); background: color-mix(in srgb, var(--navy) 9%, #fff); align-self: flex-start; padding: 2px 6px; border-radius: 4px; margin-bottom: 2px; }
   .name { font-weight: 600; font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
   .name.dim { color: var(--muted); font-weight: 400; font-style: italic; }
   .meta { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .price { margin-top: auto; padding-top: 3px; font: 700 16px/1.2 var(--head); color: #d45a00; }
+  .price { margin-top: auto; padding-top: 3px; font: 700 16px/1.2 var(--head); color: color-mix(in srgb, var(--accent) 78%, #000); }
   .price small { font: 400 11px var(--body); color: var(--muted); }
-  .price .retail { font: 400 12px/1.3 var(--body); color: var(--muted); }
-  .v-retail { font: 400 15px var(--body); color: #ffd2b0; }
   .price.none { font: 400 12px var(--body); color: var(--muted); }
-  .v-price { font: 700 20px/1.3 var(--head); color: #ffa05c; margin-top: 2px; }
-  .v-opts { font: 400 13px/1.5 var(--body); color: #ffd2b0; }
+  .v-price { font: 700 20px/1.3 var(--head); color: #fff; margin-top: 2px; }
+  .v-opts { font: 400 13px/1.5 var(--body); color: rgba(255,255,255,.8); }
   .empty { text-align: center; color: var(--muted); padding: 60px 0; }
   .empty b { display: block; font: 700 18px var(--head); color: var(--ink); margin-bottom: 4px; }
   mark { background: #ffe3b3; color: inherit; border-radius: 2px; }
@@ -135,10 +126,8 @@
   .v-name { font: 700 18px/1.35 var(--head); word-break: break-word; }
   .v-path { font-size: 13px; opacity: .7; margin-top: 2px; }
   .v-actions { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
-  .v-actions a, .v-actions button { border: 1px solid rgba(255,255,255,.25); background: none; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; text-decoration: none; cursor: pointer; }
-  .v-actions a:hover, .v-actions button:hover { background: rgba(255,255,255,.1); }
   .v-actions button.primary { background: var(--accent); border-color: var(--accent); font-weight: 600; }
-  .v-actions button.primary:hover { background: #ff8c3a; }
+  .v-actions button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); }
 
   /* ---------- ปุ่มใส่ตะกร้าบนการ์ด ---------- */
   .add { position: absolute; right: 8px; bottom: 8px; min-width: 36px; height: 36px; padding: 0 10px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); color: var(--navy); font: 700 20px/1 var(--head); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); display: grid; place-items: center; }
@@ -146,7 +135,7 @@
   .add.in { background: var(--accent); color: #fff; font-size: 14px; }
 
   /* ---------- ตะกร้า ---------- */
-  .fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; border: 0; border-radius: 999px; background: var(--accent); color: #fff; padding: 12px 18px; font: 700 15px/1 var(--head); cursor: pointer; box-shadow: 0 6px 20px rgba(255,122,26,.45); display: flex; align-items: center; gap: 8px; }
+  .fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; border: 0; border-radius: 999px; background: var(--accent); color: #fff; padding: 12px 18px; font: 700 15px/1 var(--head); cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.3); display: flex; align-items: center; gap: 8px; }
   .fab[hidden] { display: none; }
   .fab .n { background: #fff; color: var(--accent); border-radius: 999px; padding: 3px 7px; font-size: 13px; }
   .fab .t:not(:empty) { border-left: 1px solid rgba(255,255,255,.5); padding-left: 9px; font-size: 16px; }
@@ -155,7 +144,6 @@
   .cart[hidden], .cart-bg[hidden] { display: none; }
   .c-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--navy); color: #fff; }
   .c-head h2 { margin: 0; font: 700 17px var(--head); flex: 1; }
-  .c-hint { font-size: 13px; color: var(--muted); padding: 10px 14px 0; }
   .c-list { flex: 1; overflow-y: auto; padding: 8px 14px; }
   .line { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px; margin-bottom: 8px; }
   .line img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; grid-row: span 3; cursor: zoom-in; background: #e9edf2; }
@@ -164,13 +152,10 @@
   .line .l-del:hover { color: #d33; }
   .line input { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; background: #fff; min-width: 0; }
   .line input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-  .l-variant { grid-column: 2 / 4; font-size: 13px; }
   .l-row { grid-column: 2 / 4; display: flex; align-items: center; gap: 6px; font-size: 14px; flex-wrap: wrap; }
   .step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
   .step button { border: 0; background: #f1f4f7; width: 28px; height: 30px; cursor: pointer; font-size: 17px; }
   .step input { border: 0; border-radius: 0; width: 44px; text-align: center; padding: 5px 2px; }
-  .l-price { width: 78px; text-align: right; }
-  .l-price.missing { border-color: var(--accent); background: var(--accent-soft); }
   .l-total { margin-left: auto; font-weight: 700; white-space: nowrap; }
   .c-empty { text-align: center; color: var(--muted); padding: 50px 10px; }
   .c-foot { border-top: 1px solid var(--line); background: var(--card); padding: 12px 14px 14px; }
@@ -182,15 +167,13 @@
   .c-btns button, .c-btns a { flex: 1; border: 0; border-radius: 10px; padding: 11px 8px; font: 700 14px var(--head); cursor: pointer; text-align: center; text-decoration: none; }
   .btn-copy { background: var(--navy); color: #fff; }
   .btn-line { background: #06c755; color: #fff; }
-  .btn-refresh { flex: 0 0 auto !important; background: #e7eee6; color: var(--navy); }
   .btn-clear { flex: 0 0 auto !important; background: none; color: var(--muted); font-weight: 400 !important; text-decoration: underline !important; }
-  .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 60; background: rgba(12,35,64,.95); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 14px; pointer-events: none; transition: opacity .2s; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 60; background: rgba(20,28,36,.95); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 14px; pointer-events: none; transition: opacity .2s; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .toast[hidden] { display: block; opacity: 0; }
 
   @media (max-width: 640px) {
     .bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
     .search { max-width: none; flex-basis: 100%; order: 2; }
-    .order-link { margin-left: auto; padding: 8px 12px; font-size: 13px; }
     .logo { font-size: 22px; }
     main { padding: 12px 10px 80px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -203,6 +186,39 @@
     .fab { right: 12px; bottom: 12px; }
     .c-sum { max-height: 110px; }
   }
+
+  .logo img { display: block; height: 34px; max-width: 150px; object-fit: contain; }
+  .logo.img { background: none; padding: 0; } .logo.img::after { display: none; }
+  .card.out .thumb img, .row.out img { filter: grayscale(1); opacity: .5; }
+  .badge.out { background: #6b7280; }
+  .v-stage img { background: #fff; }
+  .opts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .opts:empty { display: none; }
+  .opt { border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 14px; }
+  .opt[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; font-weight: 600; }
+  .v-actions button { border: 1px solid rgba(255,255,255,.25); background: none; color: #fff; border-radius: 999px; padding: 10px 22px; font: 600 15px var(--body); cursor: pointer; }
+  .v-actions button:disabled { opacity: .5; cursor: default; }
+  .tools { display: flex; gap: 8px; align-items: center; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: none; padding: 6px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  /* มุมมองรายการ — สั่งหลายอย่างเร็ว ๆ ไม่ต้องเปิดทีละรูป */
+  .rows { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 52px 1fr auto auto; gap: 4px 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row img { width: 52px; height: 52px; object-fit: contain; border-radius: 6px; cursor: zoom-in; }
+  .row .r-price { font: 700 15px var(--head); text-align: right; white-space: nowrap; }
+  .row .code { display: inline-block; }
+  .step button { min-width: 36px; height: 36px; } .step input { height: 36px; }
+  .l-opt { font-size: 13px; color: var(--muted); }
+  .c-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .c-fields input { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+  .toast { z-index: 70; }
+  footer .contact { margin-bottom: 4px; color: var(--ink); }
+  @media (max-width: 640px) {
+    .toolbar { flex-wrap: wrap; } .row { grid-template-columns: 52px 1fr auto; }
+    .row img { grid-row: span 2; } .row .step { grid-column: 3; } .row .r-price { grid-column: 2; text-align: left; }
+  }
 </style>
 </head>
 <body>
@@ -211,39 +227,38 @@
   <div class="bar">
     <a class="brand" href="#" data-home>
       <span class="logo" id="logo"></span>
-      <span><b>เว็บตัวอย่าง ร้านสมมติ</b><small id="subtitle"></small></span>
+      <span><b id="tagline"></b><small id="subtitle"></small></span>
     </a>
     <div class="search">
-      <input id="q" type="search" placeholder="ค้นหาชื่อสินค้า ยี่ห้อ หรือรหัสสินค้า" autocomplete="off" aria-label="ค้นหาสินค้า">
+      <input id="q" type="search" placeholder="ค้นหาชื่อสินค้าหรือรหัส" autocomplete="off" aria-label="ค้นหาสินค้า">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <button class="clear" id="clear" hidden aria-label="ล้างคำค้น">×</button>
     </div>
-    <a class="order-link" href="order.html">📝 สั่งรายการ</a>
   </div>
   <nav class="tabs" aria-label="หมวดหมู่สินค้า"><div class="scroller" id="tabs" role="tablist"></div></nav>
 </header>
 
 <main>
   <div class="chips" id="types"></div>
-  <div class="chips sub" id="subs"></div>
   <div class="toolbar">
     <div id="count"></div>
-    <label>เรียง
-      <select id="sort">
+    <div class="tools">
+      <select id="sort" aria-label="เรียงสินค้า">
         <option value="cat">ตามหมวดหมู่</option>
-        <option value="date">อัปเดตล่าสุด</option>
-        <option value="name">ชื่อ ก–ฮ / A–Z</option>
-        <option value="price">ราคา ต่ำ → สูง</option>
-        <option value="price-desc">ราคา สูง → ต่ำ</option>
+        <option value="name">ตามชื่อ</option>
+        <option value="price">ราคาต่ำไปสูง</option>
+        <option value="price-desc">ราคาสูงไปต่ำ</option>
       </select>
-    </label>
+      <div class="seg" id="view" role="group" aria-label="รูปแบบการแสดงผล">
+        <button data-v="grid">รูป</button><button data-v="list">รายการ</button>
+      </div>
+    </div>
   </div>
   <div id="list"></div>
 </main>
-
 <footer id="footer"></footer>
 
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="ดูรูปสินค้า">
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="ดูสินค้า">
   <div class="v-top">
     <span class="v-count" id="vCount"></span>
     <button class="icon-btn v-close" id="vClose" aria-label="ปิด">×</button>
@@ -256,458 +271,30 @@
   <div class="v-info">
     <div class="v-name" id="vName"></div>
     <div class="v-price" id="vPrice"></div>
-    <div class="v-path" id="vPath"></div>
-    <div class="v-actions">
-      <button id="vAdd" class="primary">+ ใส่ตะกร้า</button>
-      <button id="vCopy">คัดลอกชื่อ</button>
-      <a id="vDrive" hidden></a>
-    </div>
+    <div class="v-path" id="vDetail"></div>
+    <div class="opts" id="vOpts" role="group" aria-label="เลือกแบบ"></div>
+    <div class="v-actions"><button id="vAdd" class="primary"></button></div>
   </div>
 </div>
 
-<button class="fab" id="fab" hidden aria-label="เปิดตะกร้า">🛒 ตะกร้า <span class="n" id="fabN">0</span><span class="t" id="fabT"></span></button>
+<button class="fab" id="fab" hidden aria-label="เปิดตะกร้า">ตะกร้า <span class="n" id="fabN">0</span><span class="t" id="fabT"></span></button>
 <div class="cart-bg" id="cartBg" hidden></div>
 <aside class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-label="ตะกร้าสั่งของ">
-  <div class="c-head">
-    <h2>🛒 ตะกร้าสั่งของ</h2>
-    <button class="icon-btn" id="cClose" aria-label="ปิดตะกร้า">×</button>
-  </div>
-  <div class="c-hint">กดที่รูปเล็กเพื่อดูรูปใหญ่ · สั่งหลายรายการ/หลายเบอร์ใช้ <a href="order.html">หน้าสั่งรายการ</a> สะดวกกว่า</div>
+  <div class="c-head"><h2>ตะกร้า</h2><button class="icon-btn" id="cClose" aria-label="ปิดตะกร้า">×</button></div>
   <div class="c-list" id="cList"></div>
   <div class="c-foot" id="cFoot">
-    <label>ข้อความสรุปรายการ</label>
-    <div class="c-sum" id="cSum"></div>
+    <div class="c-fields"><input id="cName" placeholder="ชื่อผู้สั่ง" aria-label="ชื่อผู้สั่ง" maxlength="60"><input id="cNote" placeholder="หมายเหตุ" aria-label="หมายเหตุ" maxlength="200"></div>
     <div class="c-total"><span>ยอดเงินรวม</span><span id="cTotal"></span></div>
     <div class="c-btns">
-      <button class="btn-copy" id="cCopy">คัดลอกข้อความ</button>
-      <a class="btn-line" id="cLine" target="_blank" rel="noopener">ส่งทาง LINE</a>
-      <button class="btn-refresh" id="cRefresh" title="ดึงรายการและราคาล่าสุดจากเว็บ">🔄 รีเฟรช</button>
-      <button class="btn-clear" id="cClear" title="ล้างสินค้าทั้งหมดในตะกร้า">ล้าง</button>
+      <a class="btn-line" id="cLine" target="_blank" rel="noopener">สั่งทาง LINE</a>
+      <button class="btn-copy" id="cCopy">คัดลอก</button>
+      <button class="btn-clear" id="cClear">ล้าง</button>
     </div>
   </div>
 </aside>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
 
-<script src="data/products.js"></script>
-<script src="shared.js"></script>
-<script src="tracker.js"></script>
-<script>
-(() => {
-  const D = window.BPO_DATA;
-  const K = window.ShopKit;
-  const $ = (id) => document.getElementById(id);
-  if (!D) {
-    $("list").innerHTML = '<div class="empty"><b>ยังไม่มีข้อมูลสินค้า</b>ดับเบิลคลิก "อัปเดตสินค้า.bat" เพื่อดึงรายการจาก Google Drive</div>';
-    return;
-  }
-
-  // เมนูพิเศษ: รวมสินค้าที่ติดป้าย (flag) จากหลายหมวด; group = หมวดของโฟลเดอร์ชื่อเดียวกัน ซึ่งไม่ต้องแสดงเป็นแท็บซ้ำ
-  const SPECIAL = [
-    { key: "__open__", name: "สินค้าที่เปิดรับ", flag: "open", group: "สินค้าที่เปิดรับ", cls: "open", badge: "เปิดรับ" },
-    { key: "__new__", name: "★ สินค้าเข้าใหม่", flag: "new", group: "สินค้าเข้าใหม่", cls: "new", badge: "ใหม่" },
-  ];
-  const special = (key) => SPECIAL.find((m) => m.key === key);
-  const products = D.products.map((p, i) => ({
-    ...p, idx: i,
-    label: p.noname ? `${p.type} (ไม่มีชื่อ)` : p.name,
-    hay: [p.code, p.name, p.file, p.type, p.sub, p.folder, p.group].join(" ").toLowerCase(),
-  }));
-  const groupOrder = D.groups.map((g) => g.name);
-  const typeOrder = D.groups.flatMap((g) => g.types.map((t) => g.name + "|" + t.name));
-  const collator = new Intl.Collator("th", { numeric: true, sensitivity: "base" });
-
-  const { thumbUrl, esc, num, money, orderName, priceRange, retailRange } = K;
-  const driveThumb = K.bigUrl;
-  const fmtDate = (iso) => iso ? new Date(iso + "T00:00").toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" }) : "";
-
-  // ---------- สถานะ (เก็บใน URL hash เพื่อแชร์ลิงก์ได้) ----------
-  const state = { g: "", t: "", s: "", q: "", sort: "cat" };
-  function readHash() {
-    const h = new URLSearchParams(location.hash.slice(1));
-    for (const k of ["g", "t", "s", "q"]) state[k] = (h.get(k) || "").trim();
-    state.sort = h.get("sort") || "cat";
-  }
-  function writeHash() {
-    const h = new URLSearchParams();
-    for (const k of ["g", "t", "s", "q"]) if (state[k]) h.set(k, state[k]);
-    if (state.sort !== "cat") h.set("sort", state.sort);
-    const str = h.toString();
-    history.replaceState(null, "", str ? "#" + str : location.pathname + location.search);
-  }
-
-  const inGroup = (p) => !state.g || (special(state.g) ? p[special(state.g).flag] : p.group === state.g);
-  function matchesQuery(p, terms) { return terms.every((t) => p.hay.includes(t)); }
-
-  // ---------- วาดแท็บ/ชิป ----------
-  function renderTabs(terms) {
-    // ตัวเลขบนแท็บ = จำนวนที่ตรงกับคำค้น (ถ้ามี)
-    const pool = products.filter((p) => matchesQuery(p, terms));
-    const tabs = [{ key: "", name: "ทั้งหมด", n: pool.length }];
-    for (const m of SPECIAL) {
-      if (products.some((p) => p[m.flag])) tabs.push({ key: m.key, name: m.name, n: pool.filter((p) => p[m.flag]).length, cls: m.cls });
-    }
-    for (const g of D.groups) if (!SPECIAL.some((m) => m.group === g.name)) tabs.push({ key: g.name, name: g.name, n: pool.filter((p) => p.group === g.name).length });
-    $("tabs").innerHTML = tabs.map((t) =>
-      `<button class="tab ${t.cls || ""}" role="tab" data-g="${esc(t.key)}" aria-selected="${state.g === t.key}"${terms.length && !t.n ? ' style="opacity:.45"' : ""}>${esc(t.name)}<span class="n">${t.n}</span></button>`
-    ).join("");
-    const active = $("tabs").querySelector('[aria-selected="true"]');
-    if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
-
-  function renderChips(terms) {
-    // ชิปประเภท: แสดงเมื่อเลือกหมวดแล้ว และหมวดนั้นมีมากกว่า 1 ประเภท
-    let typesHtml = "", subsHtml = "";
-    if (state.g) {
-      const pool = products.filter((p) => inGroup(p) && matchesQuery(p, terms));
-      const counts = new Map();
-      for (const p of pool) counts.set(p.type, (counts.get(p.type) || 0) + 1);
-      const types = [...counts.keys()].sort((a, b) => typeOrder.indexOf(pool.find((p) => p.type === a).group + "|" + a) - typeOrder.indexOf(pool.find((p) => p.type === b).group + "|" + b));
-      if (types.length > 1 || state.t) {
-        typesHtml = `<button class="chip" data-t="" aria-pressed="${!state.t}">ทั้งหมด<span class="n">${pool.length}</span></button>` +
-          types.map((t) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${state.t === t}">${esc(t)}<span class="n">${counts.get(t)}</span></button>`).join("");
-      }
-      // ชิปรุ่น/ยี่ห้อ (โฟลเดอร์ย่อยชั้นที่ 2 เช่น กบยางแต่ละเจ้า)
-      if (state.t) {
-        const subCounts = new Map();
-        for (const p of pool) if (p.type === state.t && p.sub) subCounts.set(p.sub, (subCounts.get(p.sub) || 0) + 1);
-        if (subCounts.size) {
-          const subs = [...subCounts.keys()].sort(collator.compare);
-          subsHtml = `<span class="sub-label">รุ่น/เจ้า:</span><button class="chip" data-s="" aria-pressed="${!state.s}">ทั้งหมด</button>` +
-            subs.map((s) => `<button class="chip" data-s="${esc(s)}" aria-pressed="${state.s === s}">${esc(s)}<span class="n">${subCounts.get(s)}</span></button>`).join("");
-        }
-      }
-    }
-    $("types").innerHTML = typesHtml;
-    $("subs").innerHTML = subsHtml;
-  }
-
-  // ---------- วาดรายการสินค้า ----------
-  let visible = [];
-  function highlight(text, terms) {
-    let out = esc(text);
-    for (const t of terms) {
-      if (!t) continue;
-      const re = new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-      out = out.replace(re, (m) => `<mark>${m}</mark>`);
-    }
-    return out;
-  }
-  function card(p, terms) {
-    const meta = [p.type, p.sub].filter(Boolean).join(" · ");
-    return `<div class="card" data-i="${p.idx}" tabindex="0" role="button">
-      <div class="thumb"><img loading="lazy" src="${thumbUrl(p)}" alt="${esc(p.label)}" data-id="${p.id}"><span class="badges">${SPECIAL.filter((m) => p[m.flag]).map((m) => `<span class="badge ${m.cls}">${m.badge}</span>`).join("")}</span>${addBtn(p.id)}</div>
-      <div class="info">${p.code ? `<div class="code">${highlight(p.code, terms)}</div>` : ""}<div class="name${p.noname ? " dim" : ""}">${highlight(p.label, terms)}</div><div class="meta">${esc(meta)}</div>${priceHtml(p)}</div>
-    </div>`;
-  }
-  const priceHtml = (p) => priceRange(p)
-    ? `<div class="price">${priceRange(p)}${p.options ? ` <small>${p.options.length} รุ่น</small>` : ""}${retailRange(p) ? `<div class="retail">ขาย ${retailRange(p)}</div>` : ""}</div>`
-    : `<div class="price none">ดูราคาในรูป</div>`;
-  function addBtn(id) {
-    const n = qtyInCart(id);
-    return `<button class="add${n ? " in" : ""}" data-add="${id}" aria-label="ใส่ตะกร้า" title="ใส่ตะกร้า">${n ? "🛒" + n : "+"}</button>`;
-  }
-
-  function render() {
-    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    renderTabs(terms);
-    renderChips(terms);
-    $("clear").hidden = !state.q;
-
-    visible = products.filter((p) => inGroup(p) && (!state.t || p.type === state.t) && (!state.s || p.sub === state.s) && matchesQuery(p, terms));
-    const byCat = (a, b) =>
-      groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group) ||
-      typeOrder.indexOf(a.group + "|" + a.type) - typeOrder.indexOf(b.group + "|" + b.type) ||
-      collator.compare(a.sub, b.sub) || collator.compare(a.code || a.label, b.code || b.label);
-    if (state.sort === "date") visible.sort((a, b) => (b.date || "").localeCompare(a.date || "") || byCat(a, b));
-    else if (state.sort === "name") visible.sort((a, b) => collator.compare(a.label, b.label));
-    else if (state.sort.startsWith("price")) {
-      // สินค้าที่ยังไม่มีราคาอยู่ท้ายสุดเสมอ
-      const low = (p) => p.options ? Math.min(...p.options.map((o) => o.price)) : p.price;
-      const dir = state.sort === "price-desc" ? -1 : 1;
-      visible.sort((a, b) => (low(a) == null) - (low(b) == null) || dir * ((low(a) ?? 0) - (low(b) ?? 0)) || byCat(a, b));
-    }
-    else visible.sort(byCat);
-
-    const where = special(state.g) ? special(state.g).name.replace("★ ", "") : state.g || "ทุกหมวด";
-    $("count").innerHTML = `<b>${visible.length.toLocaleString()}</b> รายการ · ${esc([where, state.t, state.s].filter(Boolean).join(" › "))}${state.q ? ` · ค้นหา “${esc(state.q)}”` : ""}`;
-
-    if (!visible.length) {
-      const elsewhere = state.g ? products.filter((p) => matchesQuery(p, terms)).length : 0;
-      $("list").innerHTML = elsewhere
-        ? `<div class="empty"><b>ไม่พบในหมวดนี้</b>แต่พบ ${elsewhere} รายการในหมวดอื่น<br><br><button class="chip" data-g="">ค้นหาทุกหมวด</button></div>`
-        : `<div class="empty"><b>ไม่พบสินค้า</b>ลองค้นด้วยคำอื่น หรือเลือกหมวด “ทั้งหมด”</div>`;
-      return;
-    }
-    let html = "";
-    if (state.sort === "cat") {
-      // แบ่งหัวข้อตามหมวด/ประเภท
-      const showGroup = !state.g || !!special(state.g);
-      let lastG = null, lastT = null, open = false;
-      for (const p of visible) {
-        if (showGroup && p.group !== lastG) {
-          if (open) html += "</div>";
-          const n = visible.filter((x) => x.group === p.group).length;
-          html += `<h2 class="section-title">${esc(p.group)}<span>${n} รายการ</span></h2>`;
-          lastG = p.group; lastT = null; open = false;
-        }
-        if (!state.t && p.type !== lastT) {
-          if (open) html += "</div>";
-          html += `<h3 class="type-title">${esc(p.type)}</h3><div class="grid">`;
-          lastT = p.type; open = true;
-        } else if (!open) {
-          html += `<div class="grid">`; open = true;
-        }
-        html += card(p, terms);
-      }
-      if (open) html += "</div>";
-    } else {
-      html = `<div class="grid">${visible.map((p) => card(p, terms)).join("")}</div>`;
-    }
-    $("list").innerHTML = html;
-  }
-
-  // รูปย่อโหลดไม่ขึ้น -> สลับไปใช้อีกแหล่ง (ไฟล์ในเครื่อง <-> Google Drive)
-  document.addEventListener("error", (e) => {
-    const img = e.target;
-    if (img.tagName !== "IMG" || !img.dataset.id || img.dataset.retried) return;
-    img.dataset.retried = "1";
-    img.src = D.localImages ? `https://lh3.googleusercontent.com/d/${img.dataset.id}=w400` : `data/images/${img.dataset.id}.jpg`;
-  }, true);
-
-  // ---------- ตัวดูรูปใหญ่ ----------
-  let cur = -1, vlist = [];
-  function openViewer(pos, list = visible) {
-    vlist = list;
-    cur = (pos + vlist.length) % vlist.length;
-    const p = vlist[cur];
-    const img = $("vImg");
-    img.src = thumbUrl(p);             // แสดงรูปย่อก่อนทันที
-    img.alt = p.label;
-    const full = new Image();          // แล้วค่อยเปลี่ยนเป็นรูปชัดจาก Drive
-    full.onload = () => { if (vlist[cur] === p) img.src = full.src; };
-    full.src = driveThumb(p, 1600);
-    $("vName").textContent = [p.code, p.label].filter(Boolean).join("  ");
-    $("vPrice").innerHTML = priceRange(p)
-      ? `ราคา ${esc(priceRange(p))}${retailRange(p) ? ` <span class="v-retail">· ราคาขาย ${esc(retailRange(p))}</span>` : ""}` +
-        (p.options ? `<div class="v-opts">${p.options.map((o) => `${esc(o.name)} ${money(o.price)} ฿`).join(" · ")}</div>` : "") +
-        (p.note ? `<div class="v-opts">${esc(p.note)}</div>` : "")
-      : "";
-    $("vPath").textContent = [p.group, p.type, p.sub].filter(Boolean).join(" › ") + (p.date ? ` · อัปเดต ${fmtDate(p.date)}` : "");
-    $("vCount").textContent = `${cur + 1} / ${vlist.length}`;
-    $("vDrive").href = `https://drive.google.com/file/d/${p.id}/view`;
-    $("vCopy").textContent = "คัดลอกชื่อ";
-    $("vPrev").hidden = $("vNext").hidden = vlist.length < 2;
-    updateViewerAdd();
-    $("viewer").hidden = false;
-    lockScroll();
-  }
-  function closeViewer() {
-    $("viewer").hidden = true;
-    lockScroll();
-    if (!$("cart").hidden) return;
-    const el = document.querySelector(`.card[data-i="${vlist[cur]?.idx}"]`);
-    if (el) el.focus({ preventScroll: false });
-  }
-  function updateViewerAdd() {
-    const n = qtyInCart(vlist[cur]?.id);
-    $("vAdd").textContent = n ? `+ ใส่ตะกร้าเพิ่ม (มี ${n})` : "+ ใส่ตะกร้า";
-  }
-  const lockScroll = () => { document.body.style.overflow = $("viewer").hidden && $("cart").hidden ? "" : "hidden"; };
-
-  // ---------- ตะกร้าสั่งของ (เก็บในเครื่องของผู้ใช้เอง) ----------
-  const byId = new Map(products.map((p) => [p.id, p]));
-  // บรรทัดในตะกร้า: { id, name, variant, qty, price } — ใช้ร่วมกับหน้าสั่งรายการ (order.html)
-  let cart = K.loadCart();
-  const qtyInCart = (id) => cart.filter((l) => l.id === id).reduce((s, l) => s + (num(l.qty) || 0), 0);
-
-  function addToCart(p) {
-    const line = cart.find((l) => l.id === p.id && !l.variant);
-    if (line) line.qty = (num(line.qty) || 0) + 1;
-    else cart.push({ id: p.id, name: orderName(p), variant: "", qty: 1, price: K.defaultPrice(p) });
-    saveCart();
-    renderCartList();
-    refreshAddButtons();
-    toast(`ใส่ตะกร้าแล้ว: ${orderName(p)} (${qtyInCart(p.id)} ชิ้น)`);
-  }
-  function saveCart() { K.saveCart(cart); window.ShopTrack?.cart(cart); }
-  const summaryText = () => K.summaryText(cart);
-
-  function renderCartList() {
-    $("cList").innerHTML = cart.length ? cart.map((l, i) => {
-      const p = byId.get(l.id);
-      return `<div class="line" data-l="${i}">
-        <img src="${p ? thumbUrl(p) : ""}" data-id="${esc(l.id)}" data-zoom alt="">
-        <div class="l-name">${esc(l.name)}</div>
-        <button class="l-del" data-del aria-label="ลบรายการนี้">×</button>
-        <input class="l-variant" data-f="variant" value="${esc(l.variant)}" placeholder="${p?.options ? "เลือกรุ่น (แตะเพื่อดูรายการ)" : "รุ่น / สี / ขนาด (ถ้ามี)"}"${p?.options ? ` list="dl-${i}"` : ""}>
-        ${p?.options ? `<datalist id="dl-${i}">${p.options.map((o) => `<option value="${esc(o.name)}">${money(o.price)} ฿</option>`).join("")}</datalist>` : ""}
-        <div class="l-row">
-          <div class="step"><button data-step="-1" aria-label="ลด">−</button><input data-f="qty" value="${esc(l.qty)}" inputmode="numeric" aria-label="จำนวน"><button data-step="1" aria-label="เพิ่ม">+</button></div>
-          x <input class="l-price" data-f="price" value="${esc(l.price)}" inputmode="decimal" placeholder="ราคา" aria-label="ราคาต่อชิ้น"> ฿
-          <span class="l-total" data-total></span>
-        </div>
-      </div>`;
-    }).join("") : `<div class="c-empty">ยังไม่มีสินค้าในตะกร้า<br>กดปุ่ม <b>+</b> ที่รูปสินค้าเพื่อเพิ่ม</div>`;
-    $("cFoot").hidden = !cart.length;
-    updateCartTotals();
-  }
-  // อัปเดตยอด/ข้อความโดยไม่วาดรายการใหม่ (ช่องที่กำลังพิมพ์จะได้ไม่หลุดโฟกัส)
-  function updateCartTotals() {
-    $("cList").querySelectorAll(".line").forEach((row) => {
-      const l = cart[+row.dataset.l], q = num(l.qty) || 0, pr = num(l.price);
-      row.querySelector("[data-total]").textContent = isNaN(pr) ? "" : money(q * pr) + " ฿";
-      row.querySelector(".l-price").classList.toggle("missing", isNaN(pr));
-    });
-    const s = summaryText();
-    $("cSum").textContent = s.text;
-    $("cTotal").innerHTML = `${money(s.total)} บาท${s.missing ? `<br><small>ยังไม่ใส่ราคา ${s.missing} รายการ</small>` : ""}`;
-    $("cLine").href = K.lineShareUrl(s.text);
-    const pieces = cart.reduce((a, l) => a + (num(l.qty) || 0), 0);
-    $("fab").hidden = !cart.length;
-    $("fabN").textContent = money(pieces);
-    $("fabT").textContent = s.total ? `${money(s.total)} ฿` : "";
-  }
-  function refreshAddButtons() {
-    document.querySelectorAll("#list [data-add]").forEach((b) => { b.outerHTML = addBtn(b.dataset.add); });
-    if (!$("viewer").hidden) updateViewerAdd();
-  }
-  function openCart() { renderCartList(); $("cart").hidden = $("cartBg").hidden = false; lockScroll(); }
-  function closeCart() { $("cart").hidden = $("cartBg").hidden = true; lockScroll(); refreshAddButtons(); }
-
-  let toastTimer;
-  function toast(msg) {
-    const t = $("toast");
-    t.textContent = msg; t.hidden = false;
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 1800);
-  }
-  const copyText = K.copyText;
-
-  $("fab").addEventListener("click", openCart);
-  $("cClose").addEventListener("click", closeCart);
-  $("cartBg").addEventListener("click", closeCart);
-  $("vAdd").addEventListener("click", () => { addToCart(vlist[cur]); updateViewerAdd(); });
-  $("cList").addEventListener("input", (e) => {
-    const f = e.target.dataset.f; if (!f) return;
-    const row = e.target.closest(".line"), l = cart[+row.dataset.l];
-    l[f] = e.target.value;
-    // เลือกรุ่นที่มีราคากำหนดไว้ -> ใส่ราคาให้เอง
-    const opt = f === "variant" && byId.get(l.id)?.options?.find((o) => o.name === l.variant.trim());
-    if (opt) { l.price = opt.price; row.querySelector('[data-f="price"]').value = money(opt.price).replace(/,/g, ""); }
-    if (f === "price") K.rememberPrice(l.id, l.price);
-    saveCart(); updateCartTotals();
-  });
-  $("cList").addEventListener("click", (e) => {
-    const row = e.target.closest(".line"); if (!row) return;
-    const i = +row.dataset.l;
-    if (e.target.closest("[data-del]")) { cart.splice(i, 1); saveCart(); renderCartList(); return; }
-    const step = e.target.closest("[data-step]");
-    if (step) {
-      cart[i].qty = Math.max(1, (num(cart[i].qty) || 0) + +step.dataset.step);
-      row.querySelector('[data-f="qty"]').value = cart[i].qty;
-      saveCart(); updateCartTotals(); return;
-    }
-    if (e.target.matches("[data-zoom]")) { const p = byId.get(cart[i].id); if (p) openViewer(0, [p]); }
-  });
-  $("cCopy").addEventListener("click", async () => {
-    const ok = await copyText(summaryText().text);
-    if (cart.length) window.ShopTrack?.order(cart, { how: "คัดลอกข้อความ", text: summaryText().text });
-    toast(ok ? "คัดลอกข้อความแล้ว วางในแชทร้านได้เลย" : "คัดลอกไม่ได้ ลองกดค้างที่ข้อความเพื่อคัดลอก");
-  });
-  $("cLine").addEventListener("click", () => {
-    if (cart.length) window.ShopTrack?.order(cart, { how: "ส่งทาง LINE", text: summaryText().text });
-  });
-  $("cRefresh").addEventListener("click", () => { toast("กำลังดึงข้อมูลล่าสุด ..."); K.refreshData(); });
-  $("cClear").addEventListener("click", () => {
-    if (!confirm("ล้างสินค้าทั้งหมดในตะกร้า?")) return;
-    cart = []; saveCart(); renderCartList(); refreshAddButtons();
-  });
-
-  // ---------- เหตุการณ์ ----------
-  $("tabs").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-g]"); if (!b) return;
-    state.g = b.dataset.g; state.t = ""; state.s = "";
-    update(true);
-  });
-  $("types").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-t]"); if (!b) return;
-    state.t = b.dataset.t; state.s = "";
-    update();
-  });
-  $("subs").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-s]"); if (!b) return;
-    state.s = b.dataset.s;
-    update();
-  });
-  let timer;
-  $("q").addEventListener("input", (e) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { state.q = e.target.value.trim(); state.t = ""; state.s = ""; update(); }, 180);
-  });
-  $("clear").addEventListener("click", () => { $("q").value = ""; state.q = ""; update(); $("q").focus(); });
-  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; update(); });
-  document.querySelector("[data-home]").addEventListener("click", (e) => {
-    e.preventDefault();
-    Object.assign(state, { g: "", t: "", s: "", q: "" }); $("q").value = "";
-    update(true);
-  });
-  $("list").addEventListener("click", (e) => {
-    if (e.target.closest("[data-g]")) { state.g = ""; state.t = ""; state.s = ""; update(true); return; }
-    const add = e.target.closest("[data-add]");
-    if (add) { addToCart(byId.get(add.dataset.add)); return; }
-    const c = e.target.closest(".card"); if (!c) return;
-    openViewer(visible.findIndex((p) => p.idx === +c.dataset.i));
-  });
-  $("list").addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); e.target.click(); }
-  });
-  $("vClose").addEventListener("click", closeViewer);
-  $("vPrev").addEventListener("click", () => openViewer(cur - 1, vlist));
-  $("vNext").addEventListener("click", () => openViewer(cur + 1, vlist));
-  $("vStage").addEventListener("click", (e) => { if (e.target === $("vStage")) closeViewer(); });
-  $("vCopy").addEventListener("click", async () => {
-    $("vCopy").textContent = (await copyText(vlist[cur].label)) ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้";
-  });
-  document.addEventListener("keydown", (e) => {
-    if ($("viewer").hidden) {
-      if (!$("cart").hidden) { if (e.key === "Escape") closeCart(); return; }
-      if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
-      return;
-    }
-    if (e.key === "Escape") closeViewer();
-    else if (e.key === "ArrowLeft") openViewer(cur - 1, vlist);
-    else if (e.key === "ArrowRight") openViewer(cur + 1, vlist);
-  });
-  let touchX = null;
-  $("vStage").addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  $("vStage").addEventListener("touchend", (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-    if (Math.abs(dx) > 50) openViewer(cur + (dx < 0 ? 1 : -1), vlist);
-  });
-  window.addEventListener("pageshow", (e) => {
-    if (!e.persisted) return;
-    cart = K.loadCart(); renderCartList(); refreshAddButtons();
-  });
-  window.addEventListener("hashchange", () => { readHash(); $("q").value = state.q; $("sort").value = state.sort; render(); });
-
-  function update(toTop) {
-    writeHash();
-    render();
-    if (toTop) window.scrollTo({ top: 0 });
-  }
-
-  // ---------- เริ่มต้น ----------
-  readHash();
-  $("q").value = state.q;
-  $("sort").value = state.sort;
-  // ชื่อร้าน: โลโก้ ชื่อแท็บ และไอคอนแท็บ (ตัวอักษรแรกของชื่อร้าน)
-  $("logo").textContent = D.shop;
-  K.brandPage("รายการสินค้า");
-  $("subtitle").textContent = `${D.total.toLocaleString()} รายการ · ${D.groups.length} หมวดหมู่`;
-  $("footer").innerHTML = `ร้าน ${esc(D.shop)} · อัปเดตข้อมูลล่าสุด ${esc(D.updated)} · เว็บตัวอย่าง ร้านสมมติ`;
-  render();
-  renderCartList();
-})();
-</script>
+<script src="data/products.js?v=my1ocrti"></script>
+<script src="app.js?v=my1ocrti"></script>
 </body>
 </html>
